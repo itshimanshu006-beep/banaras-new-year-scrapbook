@@ -132,7 +132,7 @@ export const story = {
       {
         src: plushie318.url,
         alt: `${traveller} asleep on a video call, hugging a pink soft toy`,
-        caption: "3:18 am, call abhi bhi on",
+        caption: "sote hue chhoti bacchi",
       },
       {
         src: fiveMoreMinutes.url,
@@ -147,13 +147,13 @@ export const story = {
       {
         src: afternoonNap.url,
         alt: `${traveller} napping under a blanket during an afternoon video call`,
-        caption: "dopahar ki neend, phone pe main",
+        caption: "dopahar ki neend, jaroori hai",
       },
     ],
     more: {
-      eyebrow: "Our favourite memories",
+      eyebrow: "Favourite memories",
       text: "There are many more where these came from — every silly photo and every little video, all kept safe in one place.",
-      button: "Open our memory folder",
+      button: "Click Here",
       note: "Opens Google Drive",
       url: "https://drive.google.com/drive/folders/1qQctzsmetFcGWvj-vWzNzTpoEbpYlDvr?usp=sharing",
     },
