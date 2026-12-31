@@ -1,4 +1,4 @@
-import { ImagePlus } from "lucide-react";
+import { FolderHeart, ImagePlus } from "lucide-react";
 import { useState } from "react";
 
 import { story } from "@/lib/story-content";
@@ -61,6 +61,21 @@ export function Scrapbook() {
             );
           })}
         </ul>
+
+        <Reveal className="mt-20 flex flex-col items-center gap-5 text-center">
+          <p className="font-hand text-3xl text-primary">{s.more.eyebrow}</p>
+          <p className="max-w-xl text-xl leading-relaxed text-balance italic">{s.more.text}</p>
+          <a
+            href={s.more.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-lg font-medium text-primary-foreground shadow-paper transition duration-300 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden active:scale-95"
+          >
+            <FolderHeart className="size-5" aria-hidden />
+            {s.more.button}
+          </a>
+          <p className="text-sm text-muted-foreground">{s.more.note}</p>
+        </Reveal>
       </div>
     </section>
   );

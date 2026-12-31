@@ -85,6 +85,13 @@ export const story = {
       { label: "A special memory", caption: "keeping this one forever" },
       { label: "Another little memory", caption: "little things, big smiles" },
     ],
+    more: {
+      eyebrow: "Our favourite memories",
+      text: "There are many more where these came from — every silly photo and every little video, all kept safe in one place.",
+      button: "Open our memory folder",
+      note: "Opens Google Drive",
+      url: "https://drive.google.com/drive/folders/1qQctzsmetFcGWvj-vWzNzTpoEbpYlDvr?usp=sharing",
+    },
   },
   banaras: {
     image: banaras.url,

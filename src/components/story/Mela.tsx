@@ -13,6 +13,8 @@ export function Mela() {
 
   return (
     <section className="relative overflow-hidden bg-night py-24 text-night-foreground md:py-32">
+      <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-background/25 to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-secondary/25 to-transparent" aria-hidden />
       <Particles kind="spark" count={18} />
       <div className="relative mx-auto max-w-6xl px-5 md:px-10">
         <div className="grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">

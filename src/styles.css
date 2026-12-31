@@ -230,12 +230,26 @@
 
 @utility reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(8px);
+  transform: translateY(36px) scale(0.985);
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   &.is-in {
     opacity: 1;
+    filter: none;
     transform: none;
   }
+}
+
+/* Pinned scenes: --p runs 0 to 1 as the reader scrolls through; 0.5 is the settled look. */
+@utility scene-image {
+  transform: scale(calc(1.2 - 0.2 * var(--p, 0.5)));
+  will-change: transform;
+}
+@utility scene-text {
+  translate: 0 calc((0.5 - var(--p, 0.5)) * 14vh);
 }
 
 @utility paper-grain {
@@ -245,7 +259,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal { opacity: 1; filter: none; transform: none; transition: none; }
+  .scene-image { transform: none; }
+  .scene-text { translate: none; }
   .animate-drift-down, .animate-float-up, .animate-landscape-pan, .animate-slow-zoom,
   .animate-flame, .animate-box-wiggle, .animate-bar-bounce, .animate-pop-in { animation: none; }
 }
