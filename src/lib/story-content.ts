@@ -1,3 +1,14 @@
+import afternoonNap from "@/assets/memories/afternoon-nap.asset.json";
+import bookArchway from "@/assets/memories/book-archway.asset.json";
+import chitthi from "@/assets/memories/chitthi.asset.json";
+import fiveMoreMinutes from "@/assets/memories/five-more-minutes.asset.json";
+import laughPoster from "@/assets/memories/laugh-poster.asset.json";
+import laugh from "@/assets/memories/laugh.asset.json";
+import penMoustache from "@/assets/memories/pen-moustache.asset.json";
+import plushie318 from "@/assets/memories/plushie-318.asset.json";
+import plushieHug from "@/assets/memories/plushie-hug.asset.json";
+import sareeTerrace from "@/assets/memories/saree-terrace.asset.json";
+import sleepySmile from "@/assets/memories/sleepy-smile.asset.json";
 import aarti from "@/assets/story/aarti.asset.json";
 import banaras from "@/assets/story/banaras.asset.json";
 import bracelet from "@/assets/story/bracelet.asset.json";
@@ -79,11 +90,65 @@ export const story = {
     eyebrow: "Memory scrapbook",
     title: "Little moments, beautiful memories.",
     subtitle: "Some smiles are worth keeping forever.",
-    slots: [
-      { label: "First memory", caption: "where it all began" },
-      { label: "Beautiful moment", caption: "that smile though" },
-      { label: "A special memory", caption: "keeping this one forever" },
-      { label: "Another little memory", caption: "little things, big smiles" },
+    video: {
+      src: laugh.url,
+      poster: laughPoster.url,
+      label: `A short video of ${traveller} laughing at the camera`,
+      eyebrow: "My favourite five seconds",
+      title: "This laugh, on loop.",
+      lines: [
+        "Paanch second ka video, aur main ise sau baar dekh chuka hoon.",
+        "Baal sambhalte hue, camera ko dekh kar woh hansi — bas, din ban jaata hai.",
+        "Whenever a day feels heavy, this is where I come back to.",
+      ],
+      caption: "play it again, please",
+    },
+    photos: [
+      {
+        src: sareeTerrace.url,
+        alt: `${traveller} in a pink saree on a terrace, hair blowing in the wind`,
+        caption: "hawa, saree aur woh smile",
+      },
+      {
+        src: chitthi.url,
+        alt: `A prayer letter handwritten 108 times in red ink, signed from ${traveller}`,
+        caption: "108 baar likha, har line mein dua",
+      },
+      {
+        src: bookArchway.url,
+        alt: `${traveller} reading a yellow book under a sandstone archway`,
+        caption: "main character, notes ke saath",
+      },
+      {
+        src: sleepySmile.url,
+        alt: `${traveller} on a video call, smiling sleepily with her cheek on her hand`,
+        caption: "‘main so nahi rahi’ wali smile",
+      },
+      {
+        src: penMoustache.url,
+        alt: `${traveller} on a video call balancing a pen on her lip like a moustache`,
+        caption: "very serious study session",
+      },
+      {
+        src: plushie318.url,
+        alt: `${traveller} asleep on a video call, hugging a pink soft toy`,
+        caption: "3:18 am, call abhi bhi on",
+      },
+      {
+        src: fiveMoreMinutes.url,
+        alt: `${traveller} half awake on a video call, holding her soft toy`,
+        caption: "paanch minute aur, pakka",
+      },
+      {
+        src: plushieHug.url,
+        alt: `${traveller} sleeping on a video call with her face tucked into a soft toy`,
+        caption: "saare hugs plushie ke hisse",
+      },
+      {
+        src: afternoonNap.url,
+        alt: `${traveller} napping under a blanket during an afternoon video call`,
+        caption: "dopahar ki neend, phone pe main",
+      },
     ],
     more: {
       eyebrow: "Our favourite memories",

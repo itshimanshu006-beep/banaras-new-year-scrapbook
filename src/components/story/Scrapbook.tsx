@@ -1,15 +1,17 @@
-import { FolderHeart, ImagePlus } from "lucide-react";
-import { useState } from "react";
+import { FolderHeart } from "lucide-react";
 
 import { story } from "@/lib/story-content";
 
 import { Reveal } from "./Reveal";
 
-const TILTS = [-3, 2, -1.5, 3];
+const TILTS = [-3, 2, -1.5, 3, -2, 1.5];
+
+function Tape() {
+  return <span className="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-3 bg-gold/40" aria-hidden />;
+}
 
 export function Scrapbook() {
   const s = story.scrapbook;
-  const [photos, setPhotos] = useState<Record<number, string>>({});
 
   return (
     <section className="bg-secondary py-24 md:py-32">
@@ -20,46 +22,59 @@ export function Scrapbook() {
           <p className="mt-3 text-xl text-muted-foreground italic">{s.subtitle}</p>
         </Reveal>
 
-        <ul className="mt-16 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-10 md:gap-y-14">
-          {s.slots.map((slot, i) => {
-            const photo = photos[i];
-            return (
-              <li key={slot.label}>
-                <Reveal delay={(i % 3) * 100}>
-                  <div
-                    className="relative flex flex-col gap-3 bg-card p-3 pb-4 shadow-paper transition-transform duration-300 hover:z-10 hover:scale-105 hover:rotate-0 md:p-4 md:pb-6"
-                    style={{ rotate: `${TILTS[i % TILTS.length] ?? 0}deg` }}
-                  >
-                    <span
-                      className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-3 bg-gold/40"
-                      aria-hidden
-                    />
-                    {photo ? (
-                      <img src={photo} alt={`${slot.label} photo`} className="aspect-square w-full object-cover" />
-                    ) : (
-                      <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-primary/40 bg-muted p-3 text-center transition hover:bg-background focus-within:ring-2 focus-within:ring-ring">
-                        <ImagePlus className="size-8 text-primary" aria-hidden />
-                        <span className="text-base font-semibold">{slot.label}</span>
-                        <span className="text-xs text-muted-foreground">Tap to add a photo</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="sr-only"
-                          onChange={(event) => {
-                            const file = event.target.files?.[0];
-                            if (file?.type.startsWith("image/")) {
-                              setPhotos((prev) => ({ ...prev, [i]: URL.createObjectURL(file) }));
-                            }
-                          }}
-                        />
-                      </label>
-                    )}
-                    <p className="text-center font-hand text-xl leading-tight md:text-2xl">{slot.caption}</p>
-                  </div>
-                </Reveal>
-              </li>
-            );
-          })}
+        <div className="mt-16 grid items-center gap-10 md:grid-cols-[1.15fr_1fr] md:gap-14">
+          <Reveal>
+            <figure className="relative -rotate-1 bg-card p-3 pb-4 shadow-paper md:p-4 md:pb-5">
+              <Tape />
+              {/* preload="none": the video is fetched only when the visitor presses play. */}
+              <video
+                src={s.video.src}
+                poster={s.video.poster}
+                aria-label={s.video.label}
+                controls
+                loop
+                playsInline
+                preload="none"
+                className="aspect-video w-full bg-muted object-cover"
+              />
+              <figcaption className="mt-3 text-center font-hand text-2xl leading-tight">{s.video.caption}</figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={150} className="text-center md:text-left">
+            <p className="font-hand text-2xl text-primary">{s.video.eyebrow}</p>
+            <h3 className="mt-1 text-3xl font-medium md:text-5xl">{s.video.title}</h3>
+            <div className="mt-5 space-y-3 text-xl leading-relaxed">
+              {s.video.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        <ul className="mt-20 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-10 md:gap-y-14">
+          {s.photos.map((photo, i) => (
+            <li key={photo.src}>
+              <Reveal delay={(i % 3) * 120}>
+                <figure
+                  className="relative flex flex-col gap-3 bg-card p-2.5 pb-3 shadow-paper transition-transform duration-500 ease-out hover:z-10 hover:scale-105 hover:rotate-0 md:p-4 md:pb-5"
+                  style={{ rotate: `${TILTS[i % TILTS.length] ?? 0}deg` }}
+                >
+                  <Tape />
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    width={800}
+                    height={1000}
+                    className="aspect-4/5 w-full bg-muted object-cover"
+                  />
+                  <figcaption className="text-center font-hand text-lg leading-tight md:text-2xl">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
+          ))}
         </ul>
 
         <Reveal className="mt-20 flex flex-col items-center gap-5 text-center">

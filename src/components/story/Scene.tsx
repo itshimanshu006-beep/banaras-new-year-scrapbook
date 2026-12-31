@@ -54,7 +54,9 @@ export function Scene({ image, alt, eyebrow, lines, tone = "light", align = "lef
         <div
           className={cn(
             "absolute inset-0 bg-linear-to-t to-transparent",
-            dark ? "from-night/95 via-night/40" : "from-background via-background/35",
+            // Phones show a narrow crop, so the wash behind the words is stronger there.
+            "from-10% via-45% md:from-0% md:via-50%",
+            dark ? "from-night via-night/75 md:from-night/95 md:via-night/40" : "from-background via-background/65 md:via-background/35",
           )}
         />
         <div
