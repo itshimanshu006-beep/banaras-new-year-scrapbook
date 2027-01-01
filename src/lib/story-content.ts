@@ -1,19 +1,18 @@
-import afternoonNap from "@/assets/memories/afternoon-nap.asset.json";
-import bookArchway from "@/assets/memories/book-archway.asset.json";
 import chitthi from "@/assets/memories/chitthi.asset.json";
 import fiveMoreMinutes from "@/assets/memories/five-more-minutes.asset.json";
 import laughPoster from "@/assets/memories/laugh-poster.asset.json";
 import laugh from "@/assets/memories/laugh.asset.json";
 import penMoustache from "@/assets/memories/pen-moustache.asset.json";
 import plushie318 from "@/assets/memories/plushie-318.asset.json";
-import plushieHug from "@/assets/memories/plushie-hug.asset.json";
 import sareeTerrace from "@/assets/memories/saree-terrace.asset.json";
 import sleepySmile from "@/assets/memories/sleepy-smile.asset.json";
 import aarti from "@/assets/story/aarti.asset.json";
+import assiGhat from "@/assets/story/assi-ghat.asset.json";
 import banaras from "@/assets/story/banaras.asset.json";
-import bracelet from "@/assets/story/bracelet.asset.json";
+import boatSunrise from "@/assets/story/boat-sunrise.asset.json";
 import carnival from "@/assets/story/carnival.asset.json";
 import countryside from "@/assets/story/countryside.asset.json";
+import evilEyeBracelet from "@/assets/story/evil-eye-bracelet.asset.json";
 import ghats from "@/assets/story/ghats.asset.json";
 import guidePortrait from "@/assets/story/himanshu.asset.json";
 import travellerPortrait from "@/assets/story/payal.asset.json";
@@ -61,7 +60,7 @@ export const story = {
     landscape: countryside.url,
     landscapeAlt:
       "Countryside with mustard fields, a village, an iron bridge over the river and children by the bank",
-    eyebrow: "Somewhere between Prayagraj & Banaras",
+    eyebrow: "Somewhere between Prayagraj and Banaras",
     text: "Some journeys are special because of the little moments along the way.",
     guideLine: `“${traveller}, dekho — woh bridge, aur neeche nadi!”`,
     windowLabel: "The view from window seat 01",
@@ -79,12 +78,13 @@ export const story = {
     ],
   },
   gift: {
-    image: bracelet.url,
-    alt: "A delicate blue evil-eye bracelet on a thin gold chain inside an open jewellery box",
+    image: evilEyeBracelet.url,
+    alt: "A blue evil-eye bracelet on a thin gold chain, resting on the cushion of an open jewellery box",
     prompt: "There is one more little thing…",
     button: "Open the box",
     message:
       "Remember this little blue eye? The previous one got lost, but I thought you deserved another little reminder of protection, positivity and good wishes. 🧿",
+    caption: "Nazar na lage.",
   },
   scrapbook: {
     eyebrow: "Memory scrapbook",
@@ -103,7 +103,30 @@ export const story = {
       ],
       caption: "play it again, please",
     },
+    // The scrapbook shows four to six frames. To swap a photo, upload the new one and
+    // change its line here; the caption is the handwritten line under the frame.
+    // Kept aside, not shown: book-archway, plushie-hug and afternoon-nap in src/assets/memories.
     photos: [
+      {
+        src: penMoustache.url,
+        alt: `${traveller} on a video call balancing a pen on her lip like a moustache`,
+        caption: "very serious study session",
+      },
+      {
+        src: sleepySmile.url,
+        alt: `${traveller} on a video call, smiling sleepily with her cheek on her hand`,
+        caption: "‘main so nahi rahi’ wali smile",
+      },
+      {
+        src: fiveMoreMinutes.url,
+        alt: `${traveller} half awake on a video call, holding her soft toy`,
+        caption: "paanch minute aur, pakka",
+      },
+      {
+        src: plushie318.url,
+        alt: `${traveller} asleep on a video call, hugging a pink soft toy`,
+        caption: "sote hue chhoti bacchi",
+      },
       {
         src: sareeTerrace.url,
         alt: `${traveller} in a pink saree on a terrace, hair blowing in the wind`,
@@ -113,41 +136,6 @@ export const story = {
         src: chitthi.url,
         alt: `A prayer letter handwritten 108 times in red ink, signed from ${traveller}`,
         caption: "108 baar likha, har line mein dua",
-      },
-      {
-        src: bookArchway.url,
-        alt: `${traveller} reading a yellow book under a sandstone archway`,
-        caption: "main character, notes ke saath",
-      },
-      {
-        src: sleepySmile.url,
-        alt: `${traveller} on a video call, smiling sleepily with her cheek on her hand`,
-        caption: "‘main so nahi rahi’ wali smile",
-      },
-      {
-        src: penMoustache.url,
-        alt: `${traveller} on a video call balancing a pen on her lip like a moustache`,
-        caption: "very serious study session",
-      },
-      {
-        src: plushie318.url,
-        alt: `${traveller} asleep on a video call, hugging a pink soft toy`,
-        caption: "sote hue chhoti bacchi",
-      },
-      {
-        src: fiveMoreMinutes.url,
-        alt: `${traveller} half awake on a video call, holding her soft toy`,
-        caption: "paanch minute aur, pakka",
-      },
-      {
-        src: plushieHug.url,
-        alt: `${traveller} sleeping on a video call with her face tucked into a soft toy`,
-        caption: "saare hugs plushie ke hisse",
-      },
-      {
-        src: afternoonNap.url,
-        alt: `${traveller} napping under a blanket during an afternoon video call`,
-        caption: "dopahar ki neend, jaroori hai",
       },
     ],
     more: {
@@ -163,6 +151,20 @@ export const story = {
     alt: `${guide} guiding ${traveller} through a Banaras lane with temples, marigold garlands and flower stalls`,
     eyebrow: "Varanasi Junction — we’ve arrived",
     lines: ["Welcome to Banaras! A city", "where every street has a story."],
+  },
+  assi: {
+    image: assiGhat.url,
+    alt: `${guide} and ${traveller} in winter shawls on the steps of Assi Ghat, holding kulhads of chai as priests perform the morning Aarti by the Ganga`,
+    eyebrow: "Subah-e-Banaras · Assi Ghat",
+    lines: ["A winter morning that begins", "with Aarti, soft sunlight and chai."],
+    guideLine: `“Thand lag rahi hai na, ${traveller}? Yeh lo — garam chai, kulhad wali.”`,
+  },
+  boat: {
+    image: boatSunrise.url,
+    alt: `${guide} pointing out a flock of black-headed gulls to ${traveller} from a wooden boat on the foggy Ganga at sunrise, with the ghats of Banaras behind them`,
+    eyebrow: "Sunrise on the Ganga",
+    lines: ["Light fog, golden water", "and a sky full of wings."],
+    guideLine: `“${traveller}, woh dekho — black-headed gulls! Yeh har sardi mein bahut door se udkar Banaras aate hain, aur garmi aate hi laut jaate hain.”`,
   },
   ghats: {
     image: ghats.url,
@@ -209,7 +211,8 @@ export const story = {
     from: `— ${guide}`,
     diyaPrompt: "Close your eyes, make a wish, and tap the diya.",
     diyaAfter: "Your wish is floating down the Ganga. It will find its way. ✨",
-    image: aarti.url,
+    image: sunset.url,
+    replay: "Replay the journey",
     footer: `Made with love, for ${traveller} · ${year}`,
   },
 };
