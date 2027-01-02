@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Hero } from "@/components/story/Hero";
-import { JourneyProvider } from "@/components/story/journey-context";
+import { JourneyProvider, useJourney } from "@/components/story/journey-context";
 import { Mela } from "@/components/story/Mela";
 import { MusicToggle } from "@/components/story/MusicToggle";
 import { Scene } from "@/components/story/Scene";
@@ -30,22 +30,34 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Index() {
+// Replaying the journey remounts the story, so the box closes and the diya returns to the bank.
+function Story() {
+  const { run } = useJourney();
   return (
-    <JourneyProvider>
-      <main>
+    <>
+      <main key={run}>
         <Hero />
         <TrainRide />
         <Mela />
         <Scrapbook />
-        <Scene {...story.banaras} particles="petal" />
-        <Scene {...story.ghats} />
+        <Scene {...story.banaras} particles="petal" fog />
+        <Scene {...story.assi} fog birds />
+        <Scene {...story.boat} fog birds water />
+        <Scene {...story.ghats} fog birds />
         <Scene {...story.aarti} tone="dark" align="center" particles="spark" />
-        <Scene {...story.sunset} tone="dark" />
+        <Scene {...story.sunset} tone="dark" fog birds water cinematic />
         <Conversation />
         <Wish />
       </main>
       <MusicToggle />
+    </>
+  );
+}
+
+function Index() {
+  return (
+    <JourneyProvider>
+      <Story />
     </JourneyProvider>
   );
 }

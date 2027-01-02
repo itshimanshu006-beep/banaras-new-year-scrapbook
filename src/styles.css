@@ -219,6 +219,78 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes fog-drift {
+  from { transform: translate3d(-6%, 0, 0); }
+  to { transform: translate3d(6%, 0, 0); }
+}
+@keyframes flock {
+  from { transform: translate3d(-40vw, 5vh, 0); }
+  to { transform: translate3d(115vw, -7vh, 0); }
+}
+@keyframes wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.45); }
+}
+@keyframes ripple {
+  from { background-position: 0 0; }
+  to { background-position: 0 19px; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes diya-bob {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -5px; rotate: 3deg; }
+}
+@keyframes diya-spark {
+  0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(8px, -70px, 0) scale(1.1); opacity: 0; }
+}
+@keyframes flower-drift {
+  0% { opacity: 0; transform: translate3d(-14px, 0, 0) rotate(0deg) scale(0.6); }
+  25% { opacity: 0.95; }
+  100% { opacity: 0.95; transform: translate3d(14px, -3px, 0) rotate(160deg) scale(1); }
+}
+
+@utility animate-fog { animation: fog-drift 24s ease-in-out infinite alternate; }
+@utility animate-fog-reverse { animation: fog-drift 32s ease-in-out infinite alternate-reverse; }
+@utility animate-flock { animation: flock 26s linear infinite; }
+@utility animate-wing { animation: wing 0.8s ease-in-out infinite; }
+@utility animate-glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+@utility animate-diya-bob { animation: diya-bob 3.2s ease-in-out infinite; }
+@utility animate-diya-spark { animation: diya-spark 2.6s ease-out infinite; }
+@utility animate-flower-drift { animation: flower-drift 9s ease-out both; }
+
+/* Thin golden glints that slide down the water, brightest under the sun. */
+@utility water-shimmer {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 8px,
+    color-mix(in oklab, var(--gold-soft) 60%, transparent) 8px 9px,
+    transparent 9px 19px
+  );
+  mask-image: radial-gradient(ellipse 45% 60% at 50% 50%, black, transparent);
+  mix-blend-mode: overlay;
+  animation: ripple 2.8s linear infinite;
+}
+
+/* The diya waits near the bank, then sails slowly across the river. */
+@utility diya-voyage {
+  left: 12%;
+  bottom: 14%;
+  transition:
+    left 18s cubic-bezier(0.45, 0, 0.35, 1),
+    bottom 18s ease-in-out,
+    scale 18s ease-in-out;
+  &.is-afloat {
+    left: 86%;
+    bottom: 26%;
+    scale: 0.8;
+  }
+}
+
 @utility animate-drift-down { animation: drift-down 14s linear infinite; }
 @utility animate-float-up { animation: float-up 9s ease-in infinite; }
 @utility animate-landscape-pan { animation: landscape-pan 48s linear infinite; }
@@ -248,6 +320,11 @@
   transform: scale(calc(1.2 - 0.2 * var(--p, 0.5)));
   will-change: transform;
 }
+@utility scene-image-cine {
+  transform: scale(calc(1.32 - 0.3 * var(--p, 0.5)))
+    translate3d(calc((0.5 - var(--p, 0.5)) * 5%), calc((var(--p, 0.5) - 0.5) * 4%), 0);
+  will-change: transform;
+}
 @utility scene-text {
   translate: 0 calc((0.5 - var(--p, 0.5)) * 14vh);
 }
@@ -260,7 +337,12 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; filter: none; transform: none; transition: none; }
-  .scene-image { transform: none; }
+  .scene-image, .scene-image-cine { transform: none; }
+  .diya-voyage { transition: none; }
+  .water-shimmer { animation: none; }
+  .animate-fog, .animate-fog-reverse, .animate-flock, .animate-wing, .animate-glow-pulse,
+  .animate-diya-bob, .animate-diya-spark, .animate-flower-drift { animation: none; }
+  .animate-flock { display: none; }
   .scene-text { translate: none; }
   .animate-drift-down, .animate-float-up, .animate-landscape-pan, .animate-slow-zoom,
   .animate-flame, .animate-box-wiggle, .animate-bar-bounce, .animate-pop-in { animation: none; }

@@ -1,7 +1,9 @@
 import { FolderHeart } from "lucide-react";
 
 import { story } from "@/lib/story-content";
+import { cn } from "@/lib/utils";
 
+import { Flower } from "./Flower";
 import { Reveal } from "./Reveal";
 
 const TILTS = [-3, 2, -1.5, 3, -2, 1.5];
@@ -26,6 +28,8 @@ export function Scrapbook() {
           <Reveal>
             <figure className="relative -rotate-1 bg-card p-3 pb-4 shadow-paper md:p-4 md:pb-5">
               <Tape />
+              <Flower className="absolute -top-4 -left-4 z-10 size-10 -rotate-12 text-primary" />
+              <Flower className="absolute -right-3 -bottom-3 z-10 size-8 rotate-12 text-gold" />
               {/* preload="none": the video is fetched only when the visitor presses play. */}
               <video
                 src={s.video.src}
@@ -60,6 +64,12 @@ export function Scrapbook() {
                   style={{ rotate: `${TILTS[i % TILTS.length] ?? 0}deg` }}
                 >
                   <Tape />
+                  <Flower
+                    className={cn(
+                      "absolute z-10 size-7 md:size-9",
+                      i % 2 ? "-bottom-3 -left-3 -rotate-12 text-gold" : "-right-3 -bottom-3 rotate-12 text-primary",
+                    )}
+                  />
                   <img
                     src={photo.src}
                     alt={photo.alt}

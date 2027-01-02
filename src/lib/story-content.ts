@@ -97,9 +97,9 @@ export const story = {
       eyebrow: "My favourite five seconds",
       title: "This laugh, on loop.",
       lines: [
-        "Paanch second ka video, aur main ise sau baar dekh chuka hoon.",
+        "Paanch second ka video, par baar-baar dekhne layak.",
         "Baal sambhalte hue, camera ko dekh kar woh hansi — bas, din ban jaata hai.",
-        "Whenever a day feels heavy, this is where I come back to.",
+        "A laugh like this deserves to be on loop.",
       ],
       caption: "play it again, please",
     },

@@ -44,11 +44,18 @@ export function Mela() {
           <p className="font-hand text-3xl text-gold md:text-4xl">{gift.prompt}</p>
           {open ? (
             <div className="flex max-w-md flex-col items-center gap-6 animate-pop-in">
-              <img
-                src={gift.image}
-                alt={gift.alt}
-                className="aspect-square w-64 rounded-3xl object-cover shadow-glow md:w-80"
-              />
+              <div className="relative">
+                <span className="absolute -inset-6 rounded-full bg-ganga/45 blur-3xl animate-glow-pulse" aria-hidden />
+                <span className="absolute -inset-3 rounded-[2rem] bg-gold/35 blur-xl animate-glow-pulse" style={{ animationDelay: "-2s" }} aria-hidden />
+                <img
+                  src={gift.image}
+                  alt={gift.alt}
+                  width={900}
+                  height={900}
+                  className="relative aspect-square w-72 rounded-3xl border-2 border-gold/60 object-cover shadow-glow md:w-96"
+                />
+              </div>
+              <p className="font-hand text-3xl text-gold">{gift.caption}</p>
               <p className="text-xl leading-relaxed italic">{gift.message}</p>
             </div>
           ) : (

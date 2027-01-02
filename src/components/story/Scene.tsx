@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 
+import { people } from "@/lib/story-content";
 import { cn } from "@/lib/utils";
 
 import { Particles } from "./Particles";
 import { Reveal } from "./Reveal";
+import { Birds, Fog } from "./Winter";
 
 type SceneProps = {
   image: string;
@@ -13,10 +15,18 @@ type SceneProps = {
   tone?: "light" | "dark";
   align?: "left" | "center";
   particles?: "petal" | "spark";
+  /** A line the guide says, shown as a small speech bubble under the heading. */
+  guideLine?: string;
+  fog?: boolean;
+  birds?: boolean;
+  /** Glints on the river in the lower half of the picture. */
+  water?: boolean;
+  /** A wider, slower camera move: zoom with a gentle pan. */
+  cinematic?: boolean;
 };
 
 // A tall section whose picture stays pinned while the reader scrolls past it.
-export function Scene({ image, alt, eyebrow, lines, tone = "light", align = "left", particles }: SceneProps) {
+export function Scene({ image, alt, eyebrow, lines, tone = "light", align = "left", particles, guideLine, fog, birds, water, cinematic }: SceneProps) {
   const dark = tone === "dark";
   const ref = useRef<HTMLElement>(null);
 
@@ -49,7 +59,10 @@ export function Scene({ image, alt, eyebrow, lines, tone = "light", align = "lef
   return (
     <section ref={ref} className="relative h-[160svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <img src={image} alt={alt} loading="lazy" className="scene-image absolute inset-0 size-full object-cover" />
+        <img src={image} alt={alt} loading="lazy" className={cn("absolute inset-0 size-full object-cover", cinematic ? "scene-image-cine" : "scene-image")} />
+        {water && <div className="water-shimmer pointer-events-none absolute inset-x-0 top-[48%] h-[34%]" aria-hidden />}
+        {fog && <Fog dark={dark} />}
+        {birds && <Birds dark={dark} />}
         {particles && <Particles kind={particles} count={particles === "spark" ? 20 : 10} />}
         <div
           className={cn(
@@ -75,6 +88,22 @@ export function Scene({ image, alt, eyebrow, lines, tone = "light", align = "lef
                 </span>
               ))}
             </h2>
+            {guideLine && (
+              <p
+                className={cn(
+                  "mt-5 flex max-w-xl items-start gap-3 rounded-3xl rounded-bl-md px-4 py-3 text-left text-lg backdrop-blur-sm md:text-xl",
+                  dark ? "bg-night-foreground/10" : "bg-card/85 shadow-paper",
+                )}
+              >
+                <img
+                  src={people.guide.portrait}
+                  alt={people.guide.name}
+                  loading="lazy"
+                  className="size-10 shrink-0 rounded-full border-2 border-gold bg-card object-cover object-top"
+                />
+                <span>{guideLine}</span>
+              </p>
+            )}
           </Reveal>
         </div>
       </div>
